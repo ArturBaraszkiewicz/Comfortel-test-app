@@ -1,0 +1,64 @@
+<section class="my-6 grid grid-cols-1 gap-4 md:grid-cols-2" [formGroup]="form().controls.details">
+  <div class="grid gap-1.5 md:col-span-2">
+    <label class="text-sm font-semibold text-zinc-700 dark:text-zinc-300" for="clientType">
+      Typ klienta
+    </label>
+    <p-select
+      inputId="clientType"
+      formControlName="clientType"
+      [options]="clientTypeOptions"
+      optionLabel="label"
+      optionValue="value"
+      appendTo="body"
+      styleClass="w-full"
+    />
+  </div>
+
+  @if (form().controls.details.controls.clientType.value === 'PERSON') {
+    <div class="grid gap-1.5">
+      <label class="text-sm font-semibold text-zinc-700 dark:text-zinc-300" for="firstName">
+        Imię
+      </label>
+      <input id="firstName" class="w-full" type="text" pInputText formControlName="firstName" />
+      <p class="m-0 min-h-5 text-sm text-red-700 dark:text-red-400">
+        {{ validationMessage('firstName') || ' ' }}
+      </p>
+    </div>
+
+    <div class="grid gap-1.5">
+      <label class="text-sm font-semibold text-zinc-700 dark:text-zinc-300" for="lastName">
+        Nazwisko
+      </label>
+      <input id="lastName" class="w-full" type="text" pInputText formControlName="lastName" />
+      <p class="m-0 min-h-5 text-sm text-red-700 dark:text-red-400">
+        {{ validationMessage('lastName') || ' ' }}
+      </p>
+    </div>
+  } @else {
+    <div class="grid gap-1.5">
+      <label class="text-sm font-semibold text-zinc-700 dark:text-zinc-300" for="companyName">
+        Nazwa firmy
+      </label>
+      <input id="companyName" class="w-full" type="text" pInputText formControlName="companyName" />
+      <p class="m-0 min-h-5 text-sm text-red-700 dark:text-red-400">
+        {{ validationMessage('companyName') || ' ' }}
+      </p>
+    </div>
+
+    <div class="grid gap-1.5">
+      <label class="text-sm font-semibold text-zinc-700 dark:text-zinc-300" for="nip">NIP</label>
+      <input id="nip" class="w-full" type="text" pInputText formControlName="nip" />
+      <p class="m-0 min-h-5 text-sm text-red-700 dark:text-red-400">
+        {{ validationMessage('nip') || ' ' }}
+      </p>
+    </div>
+  }
+
+  <div class="grid gap-1.5 md:col-span-2">
+    <label class="text-sm font-semibold text-zinc-700 dark:text-zinc-300" for="email">Email</label>
+    <input id="email" class="w-full" type="email" pInputText formControlName="email" />
+    <p class="m-0 min-h-5 text-sm text-red-700 dark:text-red-400">
+      {{ validationMessage('email') || ' ' }}
+    </p>
+  </div>
+</section>

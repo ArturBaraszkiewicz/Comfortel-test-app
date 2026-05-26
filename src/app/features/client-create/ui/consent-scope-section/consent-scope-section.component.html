@@ -1,0 +1,41 @@
+<section class="rounded-lg border border-zinc-200 p-4 dark:border-zinc-700" [formGroup]="form()">
+  <h3 class="mb-3.5 text-base font-semibold text-zinc-800 dark:text-zinc-100">
+    {{ scopeLabel() }}
+  </h3>
+
+  <div class="grid gap-3.5">
+    @for (consent of consents(); track consent.id) {
+      <article class="grid grid-cols-[1.5rem_minmax(0,1fr)] items-start gap-3">
+        <div class="flex h-6 w-6 items-center justify-center">
+          <p-checkbox
+            [inputId]="consent.id"
+            [formControl]="consentControl(consent.id)"
+            [binary]="true"
+          />
+        </div>
+
+        <div>
+          <label
+            class="inline-flex flex-wrap items-center gap-1.5 font-semibold text-zinc-800 dark:text-zinc-100"
+            [for]="consent.id"
+          >
+            {{ consent.title }}
+            @if (consent.required) {
+              <p-tag value="wymagana" severity="danger" />
+            }
+          </label>
+
+          @if (consent.description) {
+            <p class="mt-1 mb-0 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              {{ consent.description }}
+            </p>
+          }
+
+          <small class="mt-1.5 block min-h-5 text-sm text-red-700 dark:text-red-400">
+            {{ isInvalid(consent.id) ? 'Ta zgoda jest wymagana.' : ' ' }}
+          </small>
+        </div>
+      </article>
+    }
+  </div>
+</section>

@@ -1,0 +1,100 @@
+<main
+  class="min-h-dvh bg-zinc-50 px-4 py-6 text-zinc-950 transition-colors dark:bg-zinc-950 dark:text-zinc-50 sm:p-8"
+  [formGroup]="form"
+>
+  <header
+    class="mx-auto mb-6 flex max-w-[58rem] flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
+  >
+    <div>
+      <p class="mb-1 text-sm text-zinc-600 dark:text-zinc-400">Nowy klient</p>
+      <h1 class="text-4xl leading-none font-semibold text-zinc-950 dark:text-zinc-50">
+        Utwórz klienta
+      </h1>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <nav class="grid grid-cols-2 gap-2" aria-label="Postęp formularza">
+        <p-button
+          type="button"
+          label="1 Dane"
+          [outlined]="currentStep() !== 1"
+          styleClass="w-full min-w-28"
+          (onClick)="showDetailsStep()"
+        />
+        <p-button
+          type="button"
+          label="2 Zgody"
+          [outlined]="currentStep() !== 2"
+          styleClass="w-full min-w-28"
+          (onClick)="showConsentsStep()"
+        />
+      </nav>
+
+      <p-button
+        type="button"
+        [icon]="themeService.isDark() ? 'pi pi-sun' : 'pi pi-moon'"
+        [ariaLabel]="themeService.isDark() ? 'Włącz jasny motyw' : 'Włącz ciemny motyw'"
+        [rounded]="true"
+        [text]="true"
+        severity="secondary"
+        (onClick)="toggleTheme()"
+      />
+    </div>
+  </header>
+
+  @if (activeConsents$ | async; as activeConsents) {
+    @if (currentStep() === 1) {
+      <p-card styleClass="mx-auto max-w-[58rem]">
+        <h2 class="text-xl font-semibold text-zinc-950 dark:text-zinc-50">Dane klienta</h2>
+        <app-client-details-step [form]="form" />
+
+        <div class="flex justify-end gap-3">
+          <p-button
+            type="button"
+            label="Dalej"
+            icon="pi pi-arrow-right"
+            iconPos="right"
+            (onClick)="showConsentsStep()"
+          />
+        </div>
+      </p-card>
+    } @else {
+      <p-card styleClass="mx-auto max-w-[58rem]">
+        <h2 class="text-xl font-semibold text-zinc-950 dark:text-zinc-50">Zgody</h2>
+        <app-client-consents-step [form]="form" [consents]="activeConsents" />
+
+        <div class="flex justify-end gap-3">
+          <p-button
+            type="button"
+            label="Wstecz"
+            icon="pi pi-arrow-left"
+            severity="secondary"
+            outlined
+            (onClick)="showDetailsStep()"
+          />
+          <p-button
+            type="button"
+            label="Zapisz"
+            icon="pi pi-save"
+            (onClick)="save(activeConsents)"
+          />
+        </div>
+      </p-card>
+    }
+  } @else {
+    <p-card styleClass="mx-auto max-w-[58rem]">
+      <section
+        class="grid min-h-48 place-items-center gap-4 text-center"
+        aria-live="polite"
+        aria-busy="true"
+      >
+        <p-progress-spinner ariaLabel="Ładowanie zgód" />
+        <h2 class="text-base font-medium text-zinc-600 dark:text-zinc-400">Ładowanie zgód</h2>
+      </section>
+    </p-card>
+  }
+
+  @if (payload(); as savedPayload) {
+    <app-payload-preview [payload]="savedPayload" />
+  }
+</main>

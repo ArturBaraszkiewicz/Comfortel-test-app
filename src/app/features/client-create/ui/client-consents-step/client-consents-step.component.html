@@ -1,0 +1,30 @@
+@if (viewModel$ | async; as vm) {
+  <section class="my-6 grid gap-4">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      <div class="rounded-lg border border-zinc-200 p-4 dark:border-zinc-700">
+        <span class="block text-sm text-zinc-600 dark:text-zinc-400">Aktywne zgody</span>
+        <strong class="mt-1 block text-xl font-semibold text-zinc-950 dark:text-zinc-50">
+          {{ vm.activeConsentsCount }}
+        </strong>
+      </div>
+      <div class="rounded-lg border border-zinc-200 p-4 dark:border-zinc-700">
+        <span class="block text-sm text-zinc-600 dark:text-zinc-400">Brakujące wymagane</span>
+        <strong class="mt-1 block text-xl font-semibold text-zinc-950 dark:text-zinc-50">
+          {{ vm.requiredMissingCount }}
+        </strong>
+      </div>
+    </div>
+
+    <div class="grid gap-4">
+      @for (scope of scopes; track scope) {
+        @if (vm.consentsByScope[scope].length > 0) {
+          <app-consent-scope-section
+            [scope]="scope"
+            [consents]="vm.consentsByScope[scope]"
+            [form]="form().controls.consents"
+          />
+        }
+      }
+    </div>
+  </section>
+}

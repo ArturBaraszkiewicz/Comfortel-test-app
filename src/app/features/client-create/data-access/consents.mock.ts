@@ -1,0 +1,58 @@
+import { ConsentDto } from '../models/consent.model';
+
+export const CONSENTS_MOCK: ConsentDto[] = [
+  {
+    id: 'terms-of-service',
+    code: 'TERMS_OF_SERVICE',
+    title: 'Akceptacja regulaminu',
+    description: 'Wymagana zgoda na utworzenie i prowadzenie konta klienta.',
+    required: true,
+    inUse: true,
+    scope: 'LEGAL',
+  },
+  {
+    id: 'privacy-policy',
+    code: 'PRIVACY_POLICY',
+    title: 'Akceptacja polityki prywatności',
+    description: 'Wymagana zgoda na przetwarzanie danych osobowych.',
+    required: true,
+    inUse: true,
+    scope: 'LEGAL',
+  },
+  {
+    id: 'email-marketing',
+    code: 'EMAIL_MARKETING',
+    title: 'Komunikacja marketingowa e-mail',
+    description: 'Zgoda na wysyłkę ofert i promocji drogą e-mailową.',
+    required: false,
+    inUse: true,
+    scope: 'MARKETING',
+  },
+  {
+    id: 'phone-marketing',
+    code: 'PHONE_MARKETING',
+    title: 'Komunikacja marketingowa telefoniczna',
+    description: 'Zgoda na kontakt telefoniczny z ofertami.',
+    required: false,
+    inUse: false,
+    scope: 'MARKETING',
+  },
+  {
+    id: 'service-notifications',
+    code: 'SERVICE_NOTIFICATIONS',
+    title: 'Powiadomienia serwisowe',
+    description: 'Zgoda na wysyłkę komunikatów technicznych o usługach i awariach.',
+    required: false,
+    inUse: true,
+    scope: 'TECH',
+  },
+  {
+    id: 'analytics-processing',
+    code: 'ANALYTICS_PROCESSING',
+    title: 'Analityka techniczna',
+    description: 'Zgoda na użycie danych technicznych do analizy jakości usług.',
+    required: false,
+    inUse: false,
+    scope: 'TECH',
+  },
+];

@@ -1,59 +1,57 @@
-# ComfortelTestApp
+# Comfortel test app
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.12.
+Angular application implementing a client creation form with client details and consent steps.
 
-## Development server
+## Requirements
 
-To start a local development server, run:
+- Node.js compatible with Angular 21
+- npm 10+
+- Angular CLI
 
-```bash
-ng serve
-```
+Angular CLI is available locally after installing project dependencies. You can run it with `npx ng` or use the npm scripts.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Installation
 
 ```bash
-ng generate component component-name
+npm install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Running the app
+
+You can start the project with Angular CLI:
 
 ```bash
-ng generate --help
+npx ng serve
 ```
 
-## Building
-
-To build the project run:
+Alternatively, use the npm script:
 
 ```bash
-ng build
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+By default, the app is available at:
 
-## Running unit tests
+```text
+http://localhost:4200/
+```
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Tests
+
+You can run tests with Angular CLI:
 
 ```bash
-ng test
+npx ng test
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Or with the npm script:
 
 ```bash
-ng e2e
+npm test
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+To run tests once without watch mode:
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```bash
+npm test -- --watch=false
+```
